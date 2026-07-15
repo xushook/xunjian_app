@@ -1,0 +1,46 @@
+$theme-primary: #3db0fc;
+$theme-primary-dark: #2a9ae0;
+$theme-orange: #ff9500;
+$theme-danger: #fa5151;
+$theme-text: #333333;
+$theme-text-secondary: #666666;
+$theme-text-muted: #999999;
+$theme-bg: #f5f5f5;
+$theme-card: #ffffff;
+$theme-border: #eeeeee;
+$tabbar-height: 100rpx;
+
+@mixin solid-btn($bg: $theme-primary) {
+  background: $bg;
+  color: #fff;
+  border: none;
+}
+
+@mixin solid-btn-outline {
+  background: #fff;
+  color: $theme-primary;
+  border: 1rpx solid $theme-primary;
+}
+
+@mixin card-shadow {
+  background: $theme-card;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+@mixin tap-scale {
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+@mixin page-container {
+  min-height: 100vh;
+  background: $theme-bg;
+  color: $theme-text;
+}
+
+@mixin page-with-tabbar {
+  @include page-container;
+  padding-bottom: calc(#{$tabbar-height} + env(safe-area-inset-bottom));
+}

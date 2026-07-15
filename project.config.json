@@ -1,0 +1,26 @@
+{
+  "description": "光伏运维助手 - 微信小程序",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "postcss": false,
+    "minified": false,
+    "minifyWXML": false,
+    "minifyWXSS": false,
+    "newFeature": true,
+    "bigPackageSizeSupport": true,
+    "compileHotReLoad": true,
+    "babelSetting": {
+      "ignore": ["**/*"]
+    }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.7",
+  "appid": "wxe7a92e605c203ba6",
+  "projectname": "xunjian-web",
+  "condition": {}
+}

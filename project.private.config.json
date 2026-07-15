@@ -1,0 +1,16 @@
+{
+  "description": "私有配置，避免微信开发者工具覆盖编译选项",
+  "projectname": "xunjian-web",
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "postcss": false,
+    "minified": false,
+    "compileHotReLoad": true,
+    "babelSetting": {
+      "ignore": ["**/*"]
+    }
+  },
+  "libVersion": "3.5.7"
+}

@@ -1,0 +1,56 @@
+---
+description: "Vue 3 + uniapp + TypeScript + Pinia + uView 项目规范"
+globs: ["src/**/*.vue", "src/**/*.ts", "src/**/*.js", "pages/**/*.vue"]
+---
+# 项目技术栈强制约束
+## 核心原则
+- **框架**：必须使用 uniapp（基于 Vue 3），不得混用其他跨端框架的 API。
+- **语言**：所有逻辑文件（`.ts`）必须使用 TypeScript，页面/组件（`.vue`）必须使用 `<script setup lang="ts">`。
+- **状态管理**：全局共享状态统一用 Pinia + `uni.storage` 持久化，严禁直接操作 `uni.storage` 绕过 Store。
+- **组件库**：优先选用 uView UI 3.x 组件，不允许自行实现已有组件（如表单、按钮、弹窗）。
+- **路由**：必须使用 uniapp 的 `pages.json` 配置页面，跳转使用 `uni.navigateTo` 等官方 API。
+## 代码风格
+1. **组件与页面命名**：
+   - 页面文件使用**小写+短横线**命名，如 `task-list.vue`。
+   - 公共组件使用 **PascalCase**，如 `TaskCard.vue`。
+2. **类型定义**：
+   - 所有 props、emits、API 返回值必须显式类型标注，禁止使用 `any`。
+   - 复杂类型统一在 `src/types/` 下定义 `interface`。
+3. **响应式**：
+   - 简单值用 `ref()`，复杂对象用 `ref()` 或 `reactive()`（建议统一 `ref` 便于解构）。
+   - `computed` 必须显式标注返回类型。
+4. **表单**：所有用户输入必须使用 uView 表单组件，并提供校验规则（可用 `u--validator` 或简单内联校验）。
+## 项目特定约束
+- **离线场景**：
+  - 所有数据读写必须通过 Pinia Store 统一操作，Store 内部使用 `uni.setStorageSync`/`getStorageSync` 同步持久化。
+  - 禁止在页面直接调用 `uni.setStorage` 修改任务或点检数据。
+- **照片存储**：
+  - 使用 `uni.chooseImage` 获取临时路径，照片路径存入 Store，不使用 base64 以免 Storage 膨胀。
+- **导航**：必须使用 `uni.openLocation` 调起地图，不得使用 webview 嵌入地图。
+- **分享/复制**：
+  - 分享功能统一使用 `uni.share` 系统分享通道。
+  - 复制报告文案使用 `uni.setClipboardData`。
+- **权限处理**：涉及 GPS 或相机时，必须先检查权限（`uni.getSetting` / `uni.authorize`），失败给出友好提示。
+## 文件组织
+```
+src/
+├── api/           # 本阶段纯前端，可暂空，后续若有接口放此处
+├── components/    # 公共组件（PascalCase）
+├── pages/         # 页面（小写+短横线）
+│   ├── task/
+│   │   ├── list.vue
+│   │   ├── detail.vue
+│   │   ├── checkin.vue
+│   │   ├── inspection.vue
+│   │   └── report.vue
+├── store/         # Pinia Store
+│   ├── task.ts    # 任务及巡检数据
+├── types/         # 全局类型定义
+└── static/        # 静态资源（Mock 照片等）
+```
+## 禁止事项
+- **禁止**：在 `.vue` 文件中使用 `options API`。
+- **禁止**：直接修改 Store state 而不通过 action（严格模式）。
+- **禁止**：使用 `eval`、`Function` 动态执行代码。
+- **禁止**：引入与 uniapp 冲突的 DOM 操作库（如直接使用 `document`）。
+- **禁止**：超过 100 行的单文件组件未做拆分（组件内逻辑过长时提取组合函数）。
